@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#211b0b"><title>SyncTube Audio</title>
+<style>
+:root{color-scheme:dark;--bg:#211c0d;--surface:#302814;--surface2:#40371f;--line:#5e512d;--text:#fffdf5;--muted:#c1b99f;--gold:#e8c866;--green:#42d79b}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{background:radial-gradient(ellipse at 50% 0,#453718 0,#211c0d 65%)}main{width:min(500px,100%);height:100svh;margin:auto;padding:calc(8px + env(safe-area-inset-top)) 18px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-evenly;gap:6px}.top{display:flex;align-items:center;justify-content:space-between;flex:none}.brand{display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#211c0d;font-weight:900;font-size:19px}.brand h1{font-size:16px;margin:0}.brand p{font-size:10px;color:var(--muted);margin:1px 0 0}.top-actions{display:flex;align-items:center;gap:6px}.connection{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:20px;background:#312b17;border:1px solid #756332;color:#f1e8c8;font-size:11px}.dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--green);box-shadow:0 0 8px #42d79b88}#start{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:26px;min-width:82px;padding:0 9px;border:1px solid #756332;border-radius:999px;background:#312b17;color:#f1e8c8;font:650 10px system-ui;cursor:pointer;box-shadow:none;white-space:nowrap}#start .audio-label{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}#start .audio-dot{position:static;width:7px;height:7px;border-radius:50%;background:#e15b5b;box-shadow:0 0 6px #e15b5b66;transition:background .18s ease}#start.audio-on{border-color:#756332;background:#312b17}#start.audio-on .audio-dot{background:var(--green);box-shadow:0 0 8px #42d79b88}.cover{position:relative;width:min(100%, min(48vh, 370px));aspect-ratio:1/1;align-self:center;overflow:hidden;border-radius:13px;background:#111;box-shadow:0 14px 36px #09070488}.cover>div,.cover iframe{display:block!important;width:100%!important;height:100%!important;border:0}.media-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;padding:2px 4px}.meta{min-width:0}.title{font-size:18px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.creator{font-size:13px;color:var(--muted);margin-top:2px}.time{font-size:12px;color:var(--muted);white-space:nowrap}.seek{flex:none}.seek input{display:block;width:100%;height:19px;margin:0;accent-color:var(--gold)}.controls{flex:none;display:grid;grid-template-columns:1fr 82px 1fr;align-items:center;gap:12px;padding:0 8px}.controls button{height:58px;border:1px solid #ffffff35;border-radius:18px;background:linear-gradient(145deg,#ffffff1c,#ffffff08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--text);font:650 14px system-ui;box-shadow:inset 0 1px 0 #ffffff16,0 5px 14px #0003}.controls #pause{height:82px;width:82px;justify-self:center;display:grid;place-items:center;padding:0;border:1px solid #ffffff48;border-radius:50%;background:linear-gradient(145deg,#ffffff2b,#ffffff12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;font-size:39px;line-height:1;box-shadow:inset 0 1px 0 #ffffff35,0 8px 20px #0005}.play-symbol{display:block;line-height:1;transform:translateX(3px);text-shadow:0 1px 5px #000}.settings{flex:none;padding:9px 12px;border-radius:12px;background:#302a18;border:1px solid #51472b}.setting-head{display:flex;justify-content:space-between;font-size:12px;font-weight:650}.value{color:var(--gold);font-weight:750}#offset{display:block;width:100%;height:19px;margin:3px 0 0;accent-color:var(--gold)}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.help{margin:4px 0 0;color:var(--muted);font-size:10px}.resync{flex:none;width:100%;height:38px;border:1px solid #8f7840;border-radius:20px;background:transparent;color:#f2df9b;font:650 13px system-ui}.error{flex:none;text-align:center;color:#ff9a82;font-size:11px;margin:0}.error:empty{display:none}
+@media(max-height:740px){main{justify-content:flex-start;gap:5px;padding-top:calc(5px + env(safe-area-inset-top))}.cover{width:min(100%, min(37vh, 300px))}.title{font-size:15px}.controls{grid-template-columns:1fr 76px 1fr;gap:7px}.controls button{height:48px;font-size:12px}.controls #pause{height:76px;width:76px}.settings{padding:7px 10px}.help{display:none}.resync{height:34px}}
+@media(max-height:600px){.cover{width:min(100%,30vh)}.top .brand p{display:none}.logo{width:28px;height:28px}.controls{grid-template-columns:1fr 68px 1fr;gap:6px}.controls button{height:44px}.controls #pause{width:68px;height:68px}.settings{padding:5px 8px}.range-labels{display:none}.statusline{display:flex}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">S</div><div><h1>SyncTube</h1><p>Audio synced across devices</p></div></div><div class="top-actions"><div class="connection"><span class="dot"></span><span id="connectionText">Connecting</span></div><button id="start" aria-label="Toggle phone audio"><span class="audio-dot"></span><span id="audioLabel" class="audio-label">Audio Off</span></button></div></header>
+<section class="cover"><div id="player"></div></section>
+<section class="media-title"><div class="meta"><div id="videoTitle" class="title">Waiting for video</div><div id="creator" class="creator">YouTube · Laptop playback</div></div><div id="timeLabel" class="time">0:00 / 0:00</div></section>
+<div class="seek"><input id="seekbar" type="range" min="0" max="1000" value="0" aria-label="Seek playback"></div>
+<section class="controls"><button id="back">◀◀ &nbsp; −10s</button><button id="pause" aria-label="Play or pause"><span id="playIcon" class="play-symbol">▶</span></button><button id="forward">+10s &nbsp; ▶▶</button></section>
+<section class="settings"><div class="setting-head"><span>Audio delay offset</span><span id="offsetLabel" class="value">+0.4 s</span></div><input id="offset" type="range" min="-1" max="1" step="0.1"><div class="range-labels"><span>−1.0 s</span><span>0.0 s</span><span>+1.0 s</span></div><p class="help">Move right if sound lags behind the picture.</p></section>
+<button id="resync" class="resync">⟳ &nbsp; Resync with laptop</button><p id="error" class="error" role="status"></p>
+</main><script src="https://www.youtube.com/iframe_api"></script><script>
+const androidApp = new URLSearchParams(location.search).get('client') === 'android';
+const appAudioPreference = 'synctube-app-audio-on';
+let audioOn = androidApp;
+if (androidApp) {
+  try { audioOn = localStorage.getItem(appAudioPreference) !== '0'; } catch {}
+}
+let autoplayBlocked = false;
+let player,pending,playerReady=false,seeking=false,offset=Number(localStorage.getItem('synctube-offset')||0);const $=id=>document.getElementById(id);function updateAudioButton(){$('audioLabel').textContent=audioOn?'Audio On':'Audio Off';$('start').setAttribute('aria-label',audioOn?'Turn phone audio off':'Turn phone audio on');$('start').classList.toggle('audio-on',audioOn)}updateAudioButton();$('offset').value=offset;function formatTime(n){n=Math.max(0,Math.floor(n||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}function updateOffsetLabel(){$('offsetLabel').textContent=(offset>=0?'+':'')+offset.toFixed(1)+' s'}updateOffsetLabel();$('offset').oninput=()=>{offset=Number($('offset').value);try{localStorage.setItem('synctube-offset',offset)}catch{}updateOffsetLabel()};function targetTime(s){return Math.max(0,(s.time||0)+(s.playing?(Date.now()-(s.sentAt||Date.now()))/1000:0)+offset)}function refreshPlayerInfo(){if(!playerReady||!player)return;try{const data=player.getVideoData();$('videoTitle').textContent=data.title||'YouTube video';const time=player.getCurrentTime()||0,duration=player.getDuration()||0;$('timeLabel').textContent=formatTime(time)+' / '+formatTime(duration);$('seekbar').max=Math.max(1,Math.floor(duration*10));if(!seeking)$('seekbar').value=Math.floor(time*10);$('playIcon').textContent=player.getPlayerState()===1?'Ⅱ':'▶'}catch{}}
+function syncAudio() {
+  if (!playerReady) return;
+  if (audioOn) player.unMute();
+  else player.mute();
+}
+
+function apply(snapshot) {
+  if (!playerReady || !snapshot?.videoId) return;
+  const target = targetTime(snapshot);
+  const shouldPlay = audioOn && snapshot.playing && !autoplayBlocked;
+  if (player.getVideoData().video_id !== snapshot.videoId) {
+    syncAudio();
+    const video = { videoId: snapshot.videoId, startSeconds: target };
+    if (shouldPlay) player.loadVideoById(video);
+    else player.cueVideoById(video);
+    return;
+  }
+
+  const playerState = player.getPlayerState();
+  if (playerState === YT.PlayerState.BUFFERING) {
+    if (!shouldPlay) player.pauseVideo();
+    return;
+  }
+  if (!shouldPlay && playerState === YT.PlayerState.PLAYING) player.pauseVideo();
+  if ((shouldPlay || playerState === YT.PlayerState.PAUSED)
+      && Math.abs((player.getCurrentTime() || 0) - target) > .75) {
+    player.seekTo(target, true);
+  }
+  if (shouldPlay && playerState !== YT.PlayerState.PLAYING) player.playVideo();
+  refreshPlayerInfo();
+}
+
+const autoplayMessage = 'Tap play on the phone to start audio.';
+function clearAutoplayBlock() {
+  autoplayBlocked = false;
+  if ($('error').textContent === autoplayMessage) $('error').textContent = '';
+}
+
+function setAudioEnabled(enabled) {
+  audioOn = enabled;
+  if (androidApp) {
+    try { localStorage.setItem(appAudioPreference, enabled ? '1' : '0'); } catch {}
+  }
+  clearAutoplayBlock();
+  syncAudio();
+  updateAudioButton();
+  if (enabled) navigator.wakeLock?.request('screen').catch(() => {});
+  apply(pending);
+}
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player', {
+    height: '360',
+    width: '640',
+    videoId: '',
+    // YouTube controls playback quality and may ignore this 360p hint.
+    playerVars: { vq: 'medium', playsinline: 1 },
+    events: {
+      onReady: () => {
+        playerReady = true;
+        syncAudio();
+        apply(pending);
+        refreshPlayerInfo();
+      },
+      onStateChange: event => {
+        if (event.data === YT.PlayerState.PLAYING) {
+          clearAutoplayBlock();
+          apply(pending);
+        }
+        refreshPlayerInfo();
+      },
+      onAutoplayBlocked: () => {
+        if (audioOn && pending?.playing) {
+          autoplayBlocked = true;
+          $('error').textContent = autoplayMessage;
+        }
+      },
+      onError: event => {
+        if ([100, 101, 150].includes(event.data)) {
+          $('error').textContent = 'This video cannot be embedded. Try another video.';
+        }
+      }
+    }
+  });
+}
+const ws = new WebSocket(`ws://${location.host}`);
+ws.onopen = () => {
+  $('connectionText').textContent = 'Connected';
+  ws.send(JSON.stringify({ type: 'hello', role: 'phone' }));
+};
+ws.onclose = () => {
+  $('connectionText').textContent = 'Reconnecting';
+  setTimeout(() => location.reload(), 2000);
+};
+ws.onmessage = event => {
+  const message = JSON.parse(event.data);
+  if (message.type === 'state') {
+    pending = message.state;
+    apply(pending);
+  }
+  if (message.type === 'video') {
+    pending = { videoId: message.videoId, time: 0, playing: false, sentAt: Date.now() };
+    apply(pending);
+  }
+  if (!playerReady) return;
+  if (message.type === 'play' && audioOn && !autoplayBlocked) player.playVideo();
+  if (message.type === 'pause') player.pauseVideo();
+  if (message.type === 'seek' && (!message.videoId || player.getVideoData().video_id === message.videoId)
+      && player.getPlayerState() !== YT.PlayerState.CUED) {
+    player.seekTo(Math.max(0, message.time + offset), true);
+  }
+  if (message.type === 'drift' && player.getPlayerState() !== YT.PlayerState.BUFFERING) {
+    const target = message.time + offset;
+    if (Math.abs(player.getCurrentTime() - target) > .4) player.seekTo(Math.max(0, target), true);
+  }
+  refreshPlayerInfo();
+};
+$('start').onclick = () => setAudioEnabled(autoplayBlocked || !audioOn);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) navigator.wakeLock?.request('screen').catch(() => {});
+});
+$('pause').onclick = () => {
+  if (!audioOn || autoplayBlocked) {
+    setAudioEnabled(true);
+    return;
+  }
+  if (!playerReady) return;
+  if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+  else player.playVideo();
+};
+$('back').onclick = () => {
+  if (playerReady) player.seekTo(Math.max(0, player.getCurrentTime() - 10), true);
+};
+$('forward').onclick = () => {
+  if (playerReady) player.seekTo(player.getCurrentTime() + 10, true);
+};
+$('resync').onclick = () => apply(pending);
+$('seekbar').oninput = () => {
+  seeking = true;
+  const time = Number($('seekbar').value) / 10;
+  $('timeLabel').textContent = formatTime(time) + ' / ' + formatTime(playerReady ? player.getDuration() : 0);
+};
+$('seekbar').onchange = () => {
+  const time = Number($('seekbar').value) / 10;
+  seeking = false;
+  if (playerReady) player.seekTo(time, true);
+  if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'seek', time }));
+};
+setInterval(refreshPlayerInfo, 500);
+</script></body></html>

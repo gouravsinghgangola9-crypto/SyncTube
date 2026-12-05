@@ -1,0 +1,14 @@
+{
+  "name": "synctube",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synchronize YouTube playback between a laptop and phone",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "audio": "node server.js --system-audio",
+    "audio:pair": "node -e \"require('./system-audio').showPairingCode()\"",
+    "test": "node test/relay-test.js"
+  },
+  "dependencies": {"express": "^4.21.2", "ws": "^8.18.0"}
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_background">#101C18</color>
+    <color name="app_surface">#243E35</color>
+    <color name="app_border">#597267</color>
+    <color name="app_text">#F2F7F3</color>
+    <color name="app_secondary">#BBD0C4</color>
+    <color name="app_accent">#9AE8BD</color>
+    <color name="app_accent_text">#10261A</color>
+    <color name="app_error">#FFAAA5</color>
+    <color name="app_waiting">#F5D086</color>
+
+    <style name="Theme.SyncTube" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/app_accent</item>
+        <item name="android:windowBackground">@color/app_background</item>
+        <item name="android:statusBarColor">@color/app_background</item>
+        <item name="android:navigationBarColor">@color/app_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
